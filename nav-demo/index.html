@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>Feather nav bar demo</title>
+<style>
+@property --y{syntax:'<length>';inherits:true;initial-value:0px}
+:root{--bg:#071426;--cy:#22d3ee;--tx:#e6f6fb;--mu:#7f9bb3;--bd:rgba(255,255,255,.12);--rail:62px;--gap:10px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:radial-gradient(700px 500px at 80% -10%,#0e3a5c 0,transparent 60%),radial-gradient(600px 500px at -10% 110%,#0a3b4a 0,transparent 55%),var(--bg)}
+body.expanded{--rail:74px}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding:22px 18px 20px;overflow:auto}
+.view.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{margin:0 0 14px;font-size:24px;color:var(--cy)}
+.row{display:flex;gap:12px;align-items:center;padding:10px 4px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#04222c;background:linear-gradient(135deg,#67e8f9,#22d3ee);flex:none}
+.row b{display:block}.row span{color:var(--mu);font-size:13px}
+.view p{color:#b9d3e3;margin:0 0 14px}.note{margin-top:auto;color:var(--mu);font-size:12px}
+.set{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--bd);width:100%;text-align:left}
+.tg{margin-left:auto;width:44px;height:26px;border-radius:13px;background:var(--bd);position:relative;transition:.25s;flex:none}
+.tg::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.tg.on{background:var(--cy)}.tg.on::after{left:21px}
+/* the nav bar */
+#rail{position:fixed;top:50%;right:var(--gap);z-index:10;width:var(--rail);transform:translateY(-50%);padding:10px 0;display:flex;flex-direction:column;gap:6px;--y:0px;--bx:18px;transition:--y .5s cubic-bezier(.34,1.45,.64,1),transform .45s cubic-bezier(.34,1.3,.64,1),opacity .3s}
+body:not(.open) #rail{transform:translateY(-50%) translateX(calc(var(--rail) + 30px));opacity:0;pointer-events:none}
+body.left:not(.open) #rail{transform:translateY(-50%) translateX(calc(-1 * (var(--rail) + 30px)))}
+body.open #rail{transform:translateY(-50%)}
+#hot{position:fixed;top:50%;right:0;width:30px;height:150px;transform:translateY(-50%);z-index:9;display:flex;align-items:center;justify-content:flex-end}
+body.left #hot{right:auto;left:0;justify-content:flex-start}
+#hot i{width:4px;height:48px;border-radius:4px;background:rgba(103,232,249,.28);margin:0 3px;transition:.3s}
+body.open #hot{pointer-events:none}body.open #hot i{opacity:0}
+body.left #rail{right:auto;left:var(--gap)}
+.rbg{position:absolute;inset:0;border-radius:30px;background:linear-gradient(180deg,rgba(12,48,78,.72),rgba(6,24,46,.78));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(103,232,249,.35);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 24px rgba(34,211,238,.12);-webkit-mask:radial-gradient(circle 31px at var(--bx) var(--y),transparent 97%,#000 100%);mask:radial-gradient(circle 31px at var(--bx) var(--y),transparent 97%,#000 100%)}
+#bubble{position:absolute;z-index:1;width:48px;height:48px;border-radius:50%;left:calc(var(--bx) - 24px);top:calc(var(--y) - 24px);background:linear-gradient(135deg,#a5f3fc,#22d3ee);box-shadow:0 0 18px rgba(34,211,238,.55)}
+.ni{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;padding:4px 0;color:#8fe9f7}
+.ni svg{transition:transform .4s cubic-bezier(.34,1.45,.64,1)}
+.ni span{display:none;font-size:10.5px;font-weight:600;line-height:1}
+body.expanded .ni span{display:block}
+.ni.on{color:#04222c}.ni.on span{opacity:0}
+.ni.on svg{transform:translateX(var(--sh))}
+.bd{position:absolute;top:2px;left:calc(50% + 6px);background:#fb7185;color:#fff;font-size:10px;line-height:15px;border-radius:8px;padding:0 5px;z-index:3}
+.ni.on .bd{display:none}
+</style></head><body class="">
+<section class="view on" id="v-chats"><h2>Chats</h2><p>Feather keeps all your chats in one place. This is sample text so you can see the navigation bar floating above the page without moving it.</p><p>The bar is hidden until you tap the thin handle on the right edge. Tap anywhere else, or the handle area again, and it slides away.</p><p>Pick a tab and the round bubble glides to it, with the curved notch following. Nothing on this page resizes or shifts when the bar opens.</p><p>More filler text. Messages from arun, uma and kavi would sit here in the real app. Scroll this page to check the bar stays put over the text.</p><p>Feather keeps all your chats in one place. This is sample text so you can see the navigation bar floating above the page without moving it.</p><p>The bar is hidden until you tap the thin handle on the right edge. Tap anywhere else, or the handle area again, and it slides away.</p><p>Pick a tab and the round bubble glides to it, with the curved notch following. Nothing on this page resizes or shifts when the bar opens.</p><p>More filler text. Messages from arun, uma and kavi would sit here in the real app. Scroll this page to check the bar stays put over the text.</p>
+ </section>
+<section class="view" id="v-contacts"><h2>Contacts</h2><p>Feather keeps all your chats in one place. This is sample text so you can see the navigation bar floating above the page without moving it.</p><p>The bar is hidden until you tap the thin handle on the right edge. Tap anywhere else, or the handle area again, and it slides away.</p><p>Pick a tab and the round bubble glides to it, with the curved notch following. Nothing on this page resizes or shifts when the bar opens.</p><p>More filler text. Messages from arun, uma and kavi would sit here in the real app. Scroll this page to check the bar stays put over the text.</p><p>Feather keeps all your chats in one place. This is sample text so you can see the navigation bar floating above the page 
+ <div class="row"><div class="av">A</div><div><b>arun</b><span>@arun</span></div></div>
+ <div class="row"><div class="av">U</div><div><b>uma</b><span>@uma</span></div></div>
+ <div class="row"><div class="av">K</div><div><b>kavi</b><span>@kavi</span></div></div></section>
+<section class="view" id="v-calls"><h2>Calls</h2><p>Feather keeps all your chats in one place. This is sample text so you can see the navigation bar floating above the page without moving it.</p><p>The bar is hidden until you tap the thin handle on the right edge. Tap anywhere else, or the handle area again, and it slides away.</p><p>Pick a tab and the round bubble glides to it, with the curved notch following. Nothing on this page resizes or shifts when the bar opens.</p><p>More filler text. Messages from arun, uma and kavi would sit here in <div class="row"><div><b>Call history appears here</b><span>Demo only</span></div></div></section>
+<section class="view" id="v-settings"><h2>Settings</h2>
+ <button class="set" id="optSide"><b>Bar on the left</b><span class="tg"></span></button>
+ <button class="set" id="optExp"><b>Show labels</b><span class="tg"></span></button></section>
+<button id="hot" aria-label="Show navigation bar"><i></i></button>
+<nav id="rail"><div class="rbg"></div><div id="bubble"></div>
+ <button class="ni" id="menuBtn" aria-label="Show or hide labels"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+ <button class="ni on" data-v="chats"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chats</span><b class="bd">3</b></button>
+ <button class="ni" data-v="contacts"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Contacts</span></button>
+ <button class="ni" data-v="calls"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Calls</span></button>
+ <button class="ni" data-v="settings"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></button>
+</nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cur='chats';const op=v=>{document.body.classList.toggle('open',v);if(v){place();clearTimeout(op.t);op.t=setTimeout(()=>op(false),6000)}};
+$('#hot').onclick=()=>op(true);document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('open')&&!e.target.closest('#rail'))op(false)});
+
+function place(){const r=$('#rail'),on=$('.ni.on'),W=r.offsetWidth,left=document.body.classList.contains('left');
+ const lab=getComputedStyle(on.querySelector('span')).display!=='none';
+ // icon centre: top of item + padding + half icon (+ label height is below, not counted)
+ const y=on.offsetTop+(lab?4+11:on.offsetHeight/2);
+ // bubble sits toward the screen-side edge; selected icon slides into it
+ const bx=left?W-18:18;
+ r.style.setProperty('--bx',bx+'px');r.style.setProperty('--y',y+'px');
+ $$('.ni').forEach(n=>n.style.setProperty('--sh',(left?1:-1)*(Math.abs(bx-W/2))+'px'))}
+function go(v){op(true);cur=v;$$('.ni[data-v]').forEach(n=>n.classList.toggle('on',n.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));place();setTimeout(place,60)}
+$$('.ni[data-v]').forEach(n=>n.onclick=()=>go(n.dataset.v));
+const sync=()=>{$('#optSide .tg').classList.toggle('on',document.body.classList.contains('left'));$('#optExp .tg').classList.toggle('on',document.body.classList.contains('expanded'))};
+const flip=c=>{document.body.classList.toggle(c);sync();place();setTimeout(place,60);setTimeout(place,420)};
+$('#menuBtn').onclick=()=>flip('expanded');$('#optExp').onclick=()=>flip('expanded');$('#optSide').onclick=()=>flip('left');
+addEventListener('resize',place);
+const q=new URLSearchParams(location.search);
+if(q.get('l'))document.body.classList.add('left');if(q.get('x'))document.body.classList.add('expanded');
+if(q.get('o'))document.body.classList.add('open');sync();place();document.fonts&&document.fonts.ready.then(place);
+if(q.get('v'))setTimeout(()=>go(q.get('v')),Number(q.get('t')||100));
+</script></body></html>
