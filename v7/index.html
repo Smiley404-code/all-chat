@@ -164,6 +164,11 @@ body.expanded #bubble{width:44px;height:44px;left:calc(var(--bx) - 22px);top:cal
 body.expanded .ni{min-height:64px;justify-content:flex-start;padding-top:9px;gap:8px}
 .ni:not(.on){color:#c4b5fd}
 #rail{transition:--y .45s cubic-bezier(.34,1.3,.64,1),transform .45s cubic-bezier(.34,1.3,.64,1),opacity .3s}
+
+/* v7 nav style option: push mode shifts content so nothing is covered */
+.view{transition:padding .3s ease}
+body.push.open:not(.left) .view{padding-right:calc(var(--rail) + var(--gap) + 12px)}
+body.push.open.left .view{padding-left:calc(var(--rail) + var(--gap) + 12px)}
 </style></head><body>
 <div id="auth">
 <div class="hero"><img class="bb s1" id="h1" alt=""><img class="bb s2" id="h2" alt=""><img class="bb s3" id="h3" alt=""><img class="bb s4" id="h4" alt=""><img class="bb s5" id="h5" alt=""><img class="bb s6" id="h6" alt=""><span class="em e1"><svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="#8b5cf6" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.800 0 5.900 3.800 4.400 7.300C19.500 16.400 12 21 12 21z"/></svg></span><span class="em e2"><svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="#f472b6" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.800 0 5.900 3.800 4.400 7.300C19.500 16.400 12 21 12 21z"/></svg></span><span class="em e3"><svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="#fcd34d" d="M12 2l2.2 6.300L21 10l-6.800 1.700L12 18l-2.200-6.300L3 10l6.800-1.700z"/></svg></span><span class="em e4"><svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="#8b5cf6" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.800 0 5.900 3.800 4.400 7.300C19.500 16.400 12 21 12 21z"/></svg></span><img class="bb big" id="hbig" alt="Smilo"><div class="say" id="say">Hello~</div></div>
@@ -288,7 +293,7 @@ const parse=b=>{const m=/^\[\[re:(.*?)\]\]\n?([\s\S]*)$/.exec(b);return m?{q:m[1
 const tm=d=>{d=new Date(d);const n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'})};
 const av=u=>`<div class="av">${esc(u[0]||'?').toUpperCase()}</div>`;
 /* nav */
-function applyPref(){const b=document.body;b.classList.toggle('left',pref.side==='left');b.classList.toggle('expanded',pref.expanded)}
+function applyPref(){const b=document.body;b.classList.toggle('left',pref.side==='left');b.classList.toggle('expanded',pref.expanded);b.classList.toggle('push',!!pref.push)}
 const op=v=>{document.body.classList.toggle('open',v);if(v){place();clearTimeout(op.t);op.t=setTimeout(()=>op(false),6000)}};
 $('#hot').onclick=()=>op(true);document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('open')&&!e.target.closest('#rail')&&!e.target.closest('#hot'))op(false)});
 function place(){place2();setTimeout(place2,60);setTimeout(place2,420)}
@@ -363,13 +368,14 @@ function updRow(){const i=upd.info||{},cur=installed||WEB_VERSION;
 function renderSettings(){const row=(i,t,s,ctl,id)=>`<button class="set" id="${id||''}">${ico(i)}<div class="rm"><b>${t}</b><span>${s||''}</span></div>${ctl||''}</button>`;
  $('#setList').innerHTML=`<div class="row" style="cursor:default">${av(me.username)}<div class="rm"><b>${esc(me.username)}</b><span>Feather ID: @${esc(me.username)}</span></div></div>
  <div class="sec">App updates</div>${updRow()}
- <div class="sec">Appearance</div>${row('layout','Bar on the left','Move the floating bar to the other side',`<span class="tg ${pref.side==='left'?'on':''}"></span>`,'sSide')}${row('menu','Show labels','Show names under the icons',`<span class="tg ${pref.expanded?'on':''}"></span>`,'sExp')}
+ <div class="sec">Appearance</div>${row('layout','Bar on the left','Move the floating bar to the other side',`<span class="tg ${pref.side==='left'?'on':''}"></span>`,'sSide')}${row('layout','Bar pushes the page aside','Off: the bar floats over the page (1.3 style). On: the page moves over so the bar never covers it.',`<span class="tg ${pref.push?'on':''}"></span>`,'sPush')}${row('menu','Show labels','Show names under the icons',`<span class="tg ${pref.expanded?'on':''}"></span>`,'sExp')}
  <div class="sec">Privacy</div>${row('ban','Blocked contacts',blk.length+' on this device',ico('chev'),'sBlk')}${row('lock','End-to-end encryption','Not enabled. Messages are stored on the server in readable form.','<span class="tag">Needs work</span>')}
  <div class="sec">Connected accounts</div>${row('plug','Connect other chat apps','Not available. Needs official OAuth APIs per platform; no external passwords will ever be collected here.','<span class="tag">Planned</span>')}
  <div class="sec">Notifications</div>${row('bell','Push notifications','Needs a push server (FCM / Web Push keys).','<span class="tag">Needs server</span>')}
  <div class="sec">Account</div>${row('logout','Log out','','', 'sOut')}`;
  if($('#updChk'))$('#updChk').onclick=()=>checkUpdate(true);if($('#updGo'))$('#updGo').onclick=()=>{window.open(upd.info.apk_url,'_blank')};
  $('#sSide').onclick=()=>{pref.side=pref.side==='left'?'right':'left';S('pref2',pref);applyPref();renderSettings();place()};
+ $('#sPush').onclick=()=>{pref.push=!pref.push;S('pref2',pref);applyPref();renderSettings();place()};
  $('#sExp').onclick=()=>{pref.expanded=!pref.expanded;S('pref2',pref);applyPref();place();renderSettings()};
  $('#sBlk').onclick=()=>{ktab='blocked';renderContacts();go('contacts')};
  $('#sOut').onclick=async()=>{await sb.auth.signOut();location.reload()}}
