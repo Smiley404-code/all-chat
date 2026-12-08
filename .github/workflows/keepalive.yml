@@ -1,0 +1,19 @@
+name: Keep Feather database awake
+
+on:
+  schedule:
+    - cron: "17 5 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST and auth
+        run: |
+          URL="https://pktbulxtdobmylebxihw.supabase.co"
+          KEY="sb_publishable_Osvp7GdHx-FWOy5vBEy5iA_k9n5M9pp"
+          curl -sS -o /dev/null -w "rest: %{http_code}\n" "$URL/rest/v1/profiles?select=id&limit=1" -H "apikey: $KEY"
+          curl -sS -o /dev/null -w "auth: %{http_code}\n" "$URL/auth/v1/health" -H "apikey: $KEY"
