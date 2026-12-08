@@ -89,6 +89,30 @@ body.chatopen #rail,body.chatopen #bubble{}
 .sheet.on{display:flex}.sheet>div{width:100%;background:#0b2036;border-radius:24px 24px 0 0;padding:14px;border-top:1px solid var(--bd)}
 .spin{width:22px;height:22px;border:3px solid var(--bd);border-top-color:var(--cy);border-radius:50%;animation:s 1s linear infinite;margin:20px auto}
 @keyframes s{to{transform:rotate(360deg)}}
+
+/* ref-match pass */
+#rail{top:0;bottom:0;left:0;transform:none;padding:22px 8px;gap:16px;width:var(--rail)}
+body.right #rail{left:auto;right:0}
+body.expanded #rail{width:170px}
+.rbg{border-radius:0 30px 30px 0;border:0;background:linear-gradient(180deg,#38d6f5 0%,#1fa8f0 55%,#2f7df0 100%);box-shadow:6px 0 30px rgba(0,0,0,.4);backdrop-filter:none;-webkit-mask:radial-gradient(circle 38px at 100% var(--y),transparent 97%,#000 100%);mask:radial-gradient(circle 38px at 100% var(--y),transparent 97%,#000 100%)}
+body.right .rbg{border-radius:30px 0 0 30px;-webkit-mask:radial-gradient(circle 38px at 0% var(--y),transparent 97%,#000 100%);mask:radial-gradient(circle 38px at 0% var(--y),transparent 97%,#000 100%)}
+.ni{height:46px;color:#d9f6ff}
+.ni:not(.menu)::before{content:'';position:absolute;left:0;top:3px;width:40px;height:40px;border-radius:50%;background:rgba(7,20,38,.55);z-index:1}
+.ni svg{margin-left:0}
+.ni.on::before{background:transparent}
+.ni.on{color:#04222c}
+.ni span{color:#06243a}
+#bubble{background:#eafaff;box-shadow:0 0 0 5px rgba(7,20,38,.0),0 6px 18px rgba(0,0,0,.25);width:44px;height:44px;left:10px;transform:translateY(calc(var(--y) - 22px))}
+.ni.on svg{color:#0a7fb0}
+.ni{padding:0 11px}
+.menu svg{color:#06243a}
+:root{--rail:64px}
+.view{padding-left:calc(var(--rail) + 16px)}
+body.right .view{padding-left:12px;padding-right:calc(var(--rail) + 16px)}
+body.expanded .view{padding-left:calc(170px + 16px)}
+body.expanded.right .view{padding-left:12px;padding-right:calc(170px + 16px)}
+.head h2{color:#38d6f5}
+.row .av,.send{background:linear-gradient(135deg,#38d6f5,#2f9bf0)}
 </style></head><body>
 <div id="auth"><form class="card" id="authForm">
 <h1><svg class="i" data-i="feather"></svg>Feather</h1>
